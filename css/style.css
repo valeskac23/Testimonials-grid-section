@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+  --Purple: hsl(263, 55%, 52%);
+  --Purple300: hsl(264, 82%, 80%);
+  --Grey500: hsl(217, 19%, 35%);
+  --White: hsl(0, 0%, 100%);
+  --Grey100: hsl(214, 17%, 92%);
+  --Grey200: hsl(0, 0%, 81%);
+  --Grey400: hsl(224, 10%, 45%);
+  --Darkblue: hsl(219, 29%, 14%);
+  --Black: hsl(0, 0%, 7%)
+}
+
+html {
+  font-family: "Karla", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--Grey200);
+  font-size: 13px;
+  color: var(--White);
+}
+
+.container {
+  display: grid;
+  height: 100vh;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  justify-items: center;
+
+}
+
+.card {
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05)
+}
+
+.bg_1 {
+  background-color: var(--Purple);
+  background-image: url(../images/bg-pattern-quotation.svg);
+  background-repeat: no-repeat;
+  background-position: top right;
+}
+
+.bg_2 {
+  background-color: var(--Grey500);
+
+}
+
+.bg_3 {
+  background-color: var(--White);
+  color: var(--Darkblue);
+}
+
+.bg_4 {
+  background-color: var(--Darkblue);
+}
+
+.bg_5 {
+  background-color: var(--White);
+  color: var(--Darkblue);
+}
+
+.card-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 15px;
+  align-items: center;
+}
+
+.circulo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--Purple300);
+}
+
+.nombre {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.descripcion {
+  font-size: 12px;
+  margin: 0;
+}
+
+.titulo {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.subtitulo {
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+.bg_3 .subtitulo,
+.bg_5 .subtitulo {
+  color: var(--Grey400);
+  opacity: 0.9;
+}
+
+@media (min-width:1024px) {
+
+  .bg_1 {
+    grid-area: box-1;
+  }
+
+  .bg_2 {
+    grid-area: box-2;
+  }
+
+  .bg_3 {
+    grid-area: box-3;
+  }
+
+  .bg_4 {
+    grid-area: box-4;
+  }
+
+  .bg_5 {
+    grid-area: box-5;
+  }
+
+  .container {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 25px;
+    grid-template-areas:
+      "box-1 box-1 box-2 box-5"
+      "box-3 box-4 box-4 box-5";
+    padding: 40px;
+    height: auto;
+  }
+
+
+}
